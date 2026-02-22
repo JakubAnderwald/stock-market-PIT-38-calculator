@@ -1,0 +1,29 @@
+# PIT-38 Tax Calculator Configuration
+# Copy this file to config.yaml and adjust for your tax year.
+
+tax_year: 2025
+
+# Data file paths (relative to data/ directory)
+data_files:
+  degiro_transactions: "Transactions.csv"       # DEGIRO Transactions export
+  degiro_account: "Account.csv"                  # DEGIRO Account overview export
+  revolut_pnl: "revolut_profit_and_loss.pdf"     # Revolut Securities P&L PDF
+  revolut_crypto: "revolut_crypto.csv"           # Revolut crypto transactions CSV
+  trading212: "trading212.csv"                   # Trading 212 transactions CSV
+
+# Settlement rules (business days after trade date)
+settlement_defaults:
+  us_stocks: 1        # T+1 (since May 2024)
+  eu_stocks: 1        # T+1 (since Oct 2024)
+  us_treasury: 0      # T+0
+  degiro: 2           # T+2
+
+# Override settlement days for specific ISINs (optional)
+# settlement_overrides:
+#   US91282CFW64: 0   # US Treasury: T+0
+
+# Feature flags — set to false to skip a broker/section
+enable_degiro: true
+enable_revolut_stocks: true
+enable_revolut_crypto: true
+enable_trading212: true
